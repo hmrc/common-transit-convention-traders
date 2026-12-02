@@ -4,6 +4,7 @@ object AppDependencies {
 
   private val catsVersion          = "2.13.0"
   private val bootstrapPlayVersion = "10.9.0"
+  private val pekkoVersion         = "1.6.0"
 
   val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"      %% "bootstrap-backend-play-30"       % bootstrapPlayVersion,
@@ -12,10 +13,10 @@ object AppDependencies {
     "io.lemonlabs"     %% "scala-uri"                       % "4.0.3",
     "org.apache.pekko" %% "pekko-connectors-xml"            % "1.3.0",
     "org.apache.pekko" %% "pekko-connectors-json-streaming" % "1.3.0",
-    "org.apache.pekko" %% "pekko-protobuf-v3" % "2.0.0",
-    "org.apache.pekko" %% "pekko-serialization-jackson" % "2.0.0",
-    "org.apache.pekko" %% "pekko-stream" % "2.0.0",
-    "org.apache.pekko" %% "pekko-actor-typed" % "2.0.0"
+    "org.apache.pekko" %% "pekko-protobuf-v3"               % pekkoVersion,
+    "org.apache.pekko" %% "pekko-serialization-jackson"     % pekkoVersion,
+    "org.apache.pekko" %% "pekko-stream"                    % pekkoVersion,
+    "org.apache.pekko" %% "pekko-actor-typed"               % pekkoVersion
   )
 
   val test: Seq[ModuleID] = Seq(
@@ -24,11 +25,10 @@ object AppDependencies {
     "org.scalacheck"    %% "scalacheck"             % "1.20.0",
     "org.typelevel"     %% "discipline-scalatest"   % "2.3.0",
     "uk.gov.hmrc"       %% "bootstrap-test-play-30" % bootstrapPlayVersion,
-    "org.scalacheck"    %% "scalacheck"              % "1.20.0",
-    "org.mockito"        % "mockito-core"            % "5.23.0",
-    "org.scalatestplus" %% "mockito-5-12"            % "3.2.19.0",
-    "org.scalacheck"    %% "scalacheck"              % "1.20.0",
-    "org.scalatestplus" %% "scalacheck-1-18"         % "3.2.19.0",
-
+    "org.scalacheck"    %% "scalacheck"             % "1.20.0",
+    "org.mockito"        % "mockito-core"           % "5.23.0",
+    "org.scalatestplus" %% "mockito-5-12"           % "3.2.19.0",
+    "org.scalacheck"    %% "scalacheck"             % "1.20.0",
+    "org.scalatestplus" %% "scalacheck-1-18"        % "3.2.19.0"
   ).map(_ % Test)
 }
