@@ -714,8 +714,8 @@ class MovementsControllerImpl @Inject() (
         (for {
           _ <- persistenceService.getMovement(request.authenticatedRequest.eoriNumber, movementType, movementId).asPresentation.leftMap {
             err =>
-              if (err.code.statusCode == NOT_FOUND)
-                auditService.auditStatusEvent(
+              if (err.code.statusCode == NOT_FOUND) {
+                val _ = auditService.auditStatusEvent(
                   CustomerRequestedMissingMovement,
                   Some(Json.toJson(err)),
                   Some(movementId),
@@ -725,6 +725,7 @@ class MovementsControllerImpl @Inject() (
                   None,
                   version
                 )
+              }
               err
           }
           updateMovementResponse <- persistenceService.addMessage(movementId, movementType, None, None, version).asPresentation.leftMap {
