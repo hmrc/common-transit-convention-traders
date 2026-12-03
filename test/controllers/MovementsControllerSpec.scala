@@ -5624,7 +5624,7 @@ class MovementsControllerSpec
                 )
 
               if (acceptHeaderValue == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(smallMessageSummaryXml.messageType.get), any(), eqTo(xmlToJson), eqTo(versionHeader))(any(), any(), any())
                 ).thenReturn(EitherT.rightT(Source.single(ByteString(smallMessageSummaryJson.body.get.value))))
               }
@@ -5682,7 +5682,7 @@ class MovementsControllerSpec
                 )
 
               if (acceptHeaderValue == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(MessageType.NotificationToAmendDeclaration), any(), eqTo(xmlToJson), eqTo(versionHeader))(
                     any(),
                     any(),
@@ -5787,7 +5787,7 @@ class MovementsControllerSpec
                 )
 
               if (acceptHeaderValue == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(smallMessageSummaryXml.messageType.get), any(), eqTo(xmlToJson), eqTo(versionHeader))(any(), any(), any())
                 ).thenReturn(EitherT.rightT(Source.single(ByteString(smallMessageSummaryJson.body.get.value))))
               }
@@ -6285,7 +6285,7 @@ class MovementsControllerSpec
                   _ => EitherT.rightT(smallMessageSummaryXml)
                 )
               if (acceptHeader == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(smallMessageSummaryXml.messageType.get), any(), eqTo(xmlToJson), eqTo(versionHeader))(any(), any(), any())
                 ).thenReturn(EitherT.rightT(Source.single(ByteString(smallMessageSummaryJson.body.get.value))))
               }
@@ -6330,7 +6330,7 @@ class MovementsControllerSpec
                   _ => EitherT.rightT(smallMessageSummaryXml.copy(messageType = Some(MessageType.NotificationToAmendDeclaration)))
                 )
               if (acceptHeader == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(MessageType.NotificationToAmendDeclaration), any(), eqTo(xmlToJson), eqTo(versionHeader))(
                     any(),
                     any(),
@@ -6425,7 +6425,7 @@ class MovementsControllerSpec
                 )
 
               if (acceptHeader == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(smallMessageSummaryXml.messageType.get), any(), eqTo(xmlToJson), eqTo(versionHeader))(any(), any(), any())
                 ).thenReturn(EitherT.rightT(Source.single(ByteString(smallMessageSummaryJson.body.get.value))))
               }
@@ -6595,7 +6595,7 @@ class MovementsControllerSpec
                 )
 
               if (acceptHeader == VersionedHeader(JsonHeader, versionHeader)) {
-                when(
+                val _ = when(
                   mockConversionService.convert(eqTo(largeMessageSummaryXml.messageType.get), any(), eqTo(xmlToJson), eqTo(versionHeader))(any(), any(), any())
                 ).thenReturn(EitherT.rightT(Source.single(ByteString(Json.stringify(json)))))
               }
