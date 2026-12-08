@@ -80,7 +80,7 @@ class UpscanConnectorSpec
       _ => Url.parse("https://ctc.hmrc.gov.uk/")
     }
 
-    when(mockAppConfig.upscanMaximumFileSize).thenReturn(2000L)
+    val _ = when(mockAppConfig.upscanMaximumFileSize).thenReturn(2000L)
   }
 
   lazy val sut = new UpscanConnector(mockAppConfig, httpClientV2, new MetricRegistry)
