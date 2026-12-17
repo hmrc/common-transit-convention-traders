@@ -3,7 +3,7 @@ import sbt.*
 object AppDependencies {
 
   private val catsVersion          = "2.13.0"
-  private val bootstrapPlayVersion = "10.9.0"
+  private val bootstrapPlayVersion = "10.10.0"
   private val pekkoVersion         = "1.6.0"
 
   val compile: Seq[ModuleID] = Seq(
